@@ -1,16 +1,32 @@
-import { IsNotEmpty, IsNumber, IsString, Min } from "class-validator";
+import { IsString, IsNotEmpty, IsEmail, IsDateString, IsOptional, IsObject } from 'class-validator';
 
 export class CreatePassageiroDto {
-@IsString()
-@IsNotEmpty()
-cpf: string;
+  @IsString()
+  @IsNotEmpty()
+  nome: string;
 
-@IsString()
-@IsNotEmpty()
-nome: string;
+  @IsString()
+  @IsNotEmpty()
+  cpf: string;
 
-@IsNumber()
-@Min(16) 
-nascimento: Date;   
+  @IsDateString()
+  @IsNotEmpty()
+  nascimento: string;
+
+  @IsEmail()
+  @IsNotEmpty()
+  email: string;
+
+  @IsString()
+  @IsNotEmpty()
+  telefone: string;
+
+  @IsOptional()
+  @IsObject()
+  endereco?: {
+    rua?: string;
+    numero?: string;
+    cidade?: string;
+    uf?: string;
+  };
 }
-

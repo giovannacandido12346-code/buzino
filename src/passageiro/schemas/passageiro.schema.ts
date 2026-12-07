@@ -4,31 +4,33 @@ import { HydratedDocument } from 'mongoose';
 
 export type PassageiroDocument = HydratedDocument<Passageiro>;
 
-@Schema({ collection: 'passageiros' })
+@Schema({ collection: 'passageiro' })
 export class Passageiro {
+  @Prop({ required: false })
+  _id: string;
 
-  @Prop()
+  @Prop({ required: true })
   nome: string;
 
-  @Prop()
+  @Prop({ required: true, unique: true })
   cpf: string;
 
-  @Prop()
+  @Prop({ required: true })
   nascimento: Date;
 
-  @Prop({
-    type: String,
-    enum: ['rua', 'numero', 'cidade', 'uf'],
-  })
-  endereco: string;
+  @Prop({ type: Object, required: false })
+  endereco: {
+    rua?: string;
+    numero?: string;
+    cidade?: string;
+    uf?: string;
+  };
 
-  @Prop()
+  @Prop({ required: true })
   email: string;
 
-  @Prop()
+  @Prop({ required: true })
   telefone: string;
-
 }
 
-export const PassageiroSchema =
-  SchemaFactory.createForClass(Passageiro);
+export const PassageiroSchema = SchemaFactory.createForClass(Passageiro);
