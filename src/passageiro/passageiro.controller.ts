@@ -1,7 +1,6 @@
 
-import { Controller, Get, Post, Body } from '@nestjs/common';
-import { PassageiroService } from './passageiro.service';
-import { CreatePassageiroDto } from './dto/create-passageiro.dto';
+import { Controller, Get, Post, Body, Param, Put, Patch, Delete } from '@nestjs/common';
+import { PassageiroService } from './passageiro.service'
 
 @Controller('passageiro')
 export class PassageiroController {
@@ -13,7 +12,27 @@ export class PassageiroController {
   }
 
   @Post()
-  async criar(@Body() createPassageiroDto: CreatePassageiroDto) {
-    return this.passageiroService.criar(createPassageiroDto);
+  criar(@Body() dadosPassageiro:any) {
+    return this.passageiroService.criar(dadosPassageiro);
   }
+
+@Put(':id')
+    updatePut(
+      @Param('id') id: string,
+      @Body() dadosPassageiro: any,
+    ) {
+      return this.passageiroService.updatePut(id, dadosPassageiro);
+    }
+
+    @Patch(':id')
+    updatePatch(
+      @Param('id') id: string,
+      @Body() dadosPassageiro: any,
+    ) {
+      return this.passageiroService.updatePatch(id, dadosPassageiro);
+    }
+    @Delete(':id')
+remove(@Param('id') id: string) {
+  return this.passageiroService.remove(id);
+}
 }

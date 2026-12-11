@@ -25,6 +25,29 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+## Testing the API with Insomnia
+
+Start MongoDB on `mongodb://localhost:27017`, then run the backend from this
+directory:
+
+```bash
+npm install
+npm run start:dev
+```
+
+The API listens on port `3000` by default (or the value of `PORT`). In Insomnia,
+use `http://localhost:3000`:
+
+- `GET /motorista` lists motorists.
+- `POST /motorista` creates a motorist.
+- `GET /passageiro` lists passengers.
+- `POST /passageiro` creates a passenger.
+
+For POST requests, select JSON as the body type and provide the fields required
+by the corresponding DTO. For example, a motorist requires `nome`, `email`,
+`telefone`, `nascimento`, `cnh`, `modeloVeiculo`, `placaVeiculo`, `anoVeiculo`,
+and `ArCondicionado`.
+
 ## Project setup
 
 ```bash
