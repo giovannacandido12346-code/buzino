@@ -6,6 +6,7 @@ import { Minhascaronas } from './shared/components/minhascaronas/minhascaronas';
 import { Dashboard } from './shared/components/dashboard/dashboard';
 import { Cadastro } from './shared/components/cadastro/cadastro';
 import { authGuard } from './guards/auth.guard';
+import { Chatbuzino } from './shared/components/chatbuzino/chatbuzino';
 
 export const routes: Routes = [
   { 
@@ -41,6 +42,11 @@ export const routes: Routes = [
   component: Minhascaronas,
   canActivate: [authGuard],
   title: 'Buzinô - Minhas caronas'
+  },
+  {
+    path:'chatbuzino',
+    component:Chatbuzino,
+    title: 'Buzinô - Chat'
   },
   { 
     path: '**', 

@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { OpcoesService } from '../../../core/services/opcoes.service';
+import { Opcoes } from '../../../core/models/modelos.model';
 import { Cardcaronas } from '../cardcaronas/cardcaronas';
-import { RouterLink } from '@angular/router';
 
 @Component({
   imports: [Cardcaronas, RouterLink],
@@ -11,6 +12,13 @@ import { RouterLink } from '@angular/router';
   templateUrl: './minhascaronas.html',
 })
 export class Minhascaronas {
-  //injeta o service publicamente para usar o signal diretamente no HTML
-  constructor(public opcoesService: OpcoesService) {}
+
+  constructor(
+    public opcoesService: OpcoesService,
+    private router: Router
+  ) {}
+
+  abrirChat(opcoes: Opcoes): void {
+    this.router.navigate(['/chatbuzino']);
+  }
 }
