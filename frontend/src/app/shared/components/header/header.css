@@ -1,0 +1,222 @@
+:host {
+  display: block;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Espaçamento entre o texto e a imagem */
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.logo-texto {
+  font-size: 28px;
+  font-weight: 800;
+  color: #111111;
+}
+
+.imagem {
+  width: 120px;
+  height: auto;
+  display: block;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  background-color: #fff200;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Ajuste este valor para aumentar ou diminuir a distância entre os botões */
+}
+
+/* Novo estilo para o Inicio */
+.btn-home {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #000000;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+.btn-home:hover {
+  background-color: #f7f7f7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Novo estilo para o Botão Suporte */
+.btn-suporte {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #111111;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+.btn-login {
+  background-color: black;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+.btn-login:hover {
+  background-color: black;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-suporte:hover {
+  background-color: #f7f7f7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-procura {
+  background-color: black;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+.btn-procura:hover {
+  background-color: black;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Contêiner do Perfil e Dropdown */
+.perfil-container {
+  position: relative;
+}
+
+.btn-avatar {
+  background: #111111;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn-avatar:hover {
+  transform: scale(1.05);
+}
+
+.btn-avatar img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+/* Menu Dropdown Flutuante */
+.dropdown-menu {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 180px;
+  background-color: #ffffff;
+  border: 1px solid #f2e3a1;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  animation: surgimento 0.15s ease-out;
+}
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  color: #37474f;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #fffdf5;
+  color: #000000;
+}
+
+.dropdown-divider {
+  border: 0;
+  height: 1px;
+  background-color: #f2e3a1;
+  margin: 6px 0;
+}
+
+.dropdown-item.item-sair {
+  color: #c62828;
+  font-weight: 600;
+}
+
+.dropdown-item.item-sair:hover {
+  background-color: #ffebee;
+}
+
+@keyframes surgimento {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

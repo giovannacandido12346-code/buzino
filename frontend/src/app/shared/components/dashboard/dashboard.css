@@ -1,0 +1,58 @@
+/* Container principal da dashboard */
+.dashboard-container {
+  max-width: 1000px; /* Limita a largura para melhor leitura */
+  margin: 60px auto 100px; /* 60px de distância do header e 100px do footer */
+  padding: 0 40px; /* Alinhamento lateral com as margens da tela */
+}
+
+/* Título "Meus dados" no canto esquerdo com mais espaço inferior */
+.page-title {
+  font-size: 1.8rem;
+  color: #070707;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  text-align: left; /* Alinha o título à esquerda */
+  margin-bottom: 40px; /* Aumenta o espaço entre o título e os blocos */
+}
+
+/* Blocos de informação com espaçamento ampliado entre si */
+.item-text {
+  background-color: white;
+  padding: 20px 24px;
+  margin-bottom: 24px; /* Aumenta o gap entre cada bloco de informação */
+  border-radius: 12px; /* Opcional: arredonda as bordas dos cards */
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.item-text:hover {
+  transform: translateY(-5px);
+
+  background: white;
+
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.13);
+}
+
+.btn-sair {
+  background-color: none;
+  border: none;
+  cursor: pointer;
+  color: #c62828;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 20px;
+  transition: all 0.2s ease;
+}
+
+.btn-voltar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: black;
+}
