@@ -30,7 +30,7 @@ export class Motorista {
   @Prop({ required: true })
   ano: number;
 
-  @Prop({ default: "true" })
+  @Prop({ default: true })
   ArCondicionado: boolean;
 }
 

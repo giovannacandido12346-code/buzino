@@ -1,6 +1,7 @@
 
 import { Controller, Get, Post, Body, Param, Put, Patch, Delete } from '@nestjs/common';
 import { PassageiroService } from './passageiro.service'
+import { CreatePassageiroDto } from './dto/create-passageiro.dto';
 
 @Controller('passageiro')
 export class PassageiroController {
@@ -11,8 +12,9 @@ export class PassageiroController {
     return this.passageiroService.listarTodos();
   }
 
+  //Alterado para receber DTO
   @Post()
-  criar(@Body() dadosPassageiro:any) {
+  criar(@Body() dadosPassageiro: CreatePassageiroDto) {
     return this.passageiroService.criar(dadosPassageiro);
   }
 

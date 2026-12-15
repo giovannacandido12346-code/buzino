@@ -3,6 +3,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Passageiro, PassageiroDocument } from './schemas/passageiro.schema';
 import { NotFoundException } from '@nestjs/common';
+import { CreatePassageiroDto } from './dto/create-passageiro.dto';
 
 @Injectable()
 export class PassageiroService {
@@ -14,8 +15,10 @@ export class PassageiroService {
   async listarTodos() {
     return this.passageiroModel.find().exec();
   }
+  //alteração: agora, utiliza o DTO
+  //async criar(dadosPassageiro: any) 
 
-  async criar(dadosPassageiro: any) {
+  async criar(dadosPassageiro: CreatePassageiroDto){
     const novoPassageiro = new this.passageiroModel(dadosPassageiro);
     return novoPassageiro.save();
   }
