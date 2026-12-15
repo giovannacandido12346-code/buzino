@@ -1,0 +1,124 @@
+<div class="chat-container">
+
+  <!-- Cabeçalho do chat -->
+  <header class="chat-header">
+
+    <div>
+      <h1>Chat Buzinô</h1>
+      <p>Converse sobre sua carona</p>
+    </div>
+
+    <a href="/" class="btn-voltar">Voltar</a>
+
+  </header>
+
+  <main class="chat-content">
+
+    <!-- Informações da conversa -->
+    <section class="conversation-info">
+
+      <div class="avatar">MC</div>
+
+      <div class="user-info">
+        <h2>Motorista da carona</h2>
+        <span>Informações da viagem</span>
+      </div>
+
+      <span class="status">● Disponível</span>
+
+    </section>
+
+    <!-- Informações da viagem -->
+    <section class="trip-info">
+
+      <h3>Informações da carona</h3>
+
+      <p>
+        <strong>Origem:</strong> Local de partida
+      </p>
+
+      <p>
+        <strong>Destino:</strong> Local de chegada
+      </p>
+
+      <p>
+        <strong>Horário:</strong> A combinar
+      </p>
+
+      <p class="free-ride">Carona gratuita</p>
+
+    </section>
+
+    <!-- Mensagens da conversa -->
+    <section class="messages">
+
+      <div class="date-divider">Hoje</div>
+
+      @for (mensagem of mensagens; track $index) {
+
+        <div
+          class="message"
+          [class.received]="mensagem.tipo === 'received'"
+          [class.sent]="mensagem.tipo === 'sent'">
+
+          <p>{{ mensagem.texto }}</p>
+
+          <span>{{ mensagem.horario }}</span>
+
+        </div>
+
+      }
+
+    </section>
+
+    <!-- Respostas rápidas -->
+    <section class="quick-messages">
+
+      <button
+        type="button"
+        (click)="respostaRapida('Onde você está?')">
+
+        Onde você está?
+
+      </button>
+
+      <button
+        type="button"
+        (click)="respostaRapida('Qual o ponto de encontro?')">
+
+        Qual o ponto de encontro?
+
+      </button>
+
+      <button
+        type="button"
+        (click)="respostaRapida('Que horas vamos sair?')">
+
+        Que horas vamos sair?
+
+      </button>
+
+    </section>
+
+    <!-- Campo de envio de mensagens -->
+    <footer class="message-input">
+
+      <input
+        type="text"
+        placeholder="Digite sua mensagem..."
+        #campoMensagem
+        (keyup.enter)="enviarMensagem(campoMensagem.value); campoMensagem.value = ''">
+
+      <button
+        type="button"
+        (click)="enviarMensagem(campoMensagem.value); campoMensagem.value = ''">
+
+        Enviar
+
+      </button>
+
+    </footer>
+
+  </main>
+
+</div>

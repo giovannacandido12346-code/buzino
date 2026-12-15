@@ -1,0 +1,408 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* ==============================
+   CARD PRINCIPAL
+============================== */
+
+.cardcaronas {
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+
+  animation: entradaCard 0.6s ease both;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+@keyframes entradaCard {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (hover: hover) {
+  .cardcaronas:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.11);
+  }
+}
+
+/* ==============================
+   INFORMAÇÕES DA CARONA
+============================== */
+
+.card {
+  display: grid;
+  grid-template-columns: 0.8fr 1.3fr 1fr;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+}
+
+.card li {
+  min-width: 0;
+}
+
+.coluna-tempo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fff9cf;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.coluna-tempo h3 {
+  color: #222222;
+  font-size: 1rem;
+  margin: 5px 0;
+  font-weight: 700;
+}
+
+.coluna-rota {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  border-left: 2px solid #ffe000;
+  padding-left: 18px;
+}
+
+.ponto-rota {
+  position: relative;
+}
+
+.cidade,
+.label {
+  display: block;
+  color: #888888;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.ponto-rota h3 {
+  color: #222222;
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.coluna-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  border-left: 1px solid #eeeeee;
+  padding-left: 18px;
+}
+
+.info-item p {
+  color: #292929;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.reserva-codigo {
+  background: #f4f4f4;
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 6px;
+  letter-spacing: 1px;
+}
+
+/* ==============================
+   DETALHES
+============================== */
+
+.detalhes {
+  list-style: none;
+  padding: 15px 18px;
+  margin: 18px 0 0;
+  background: #fafafa;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+}
+
+.detalhes p {
+  color: #222222;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.detalhes strong {
+  display: inline-block;
+  color: #555555;
+  font-size: 0.84rem;
+  margin-bottom: 5px;
+}
+
+/* ==============================
+   STATUS E ETIQUETAS
+============================== */
+
+.status-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #eeeeee;
+  color: #333333;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-verde {
+  background: #e0f5e7;
+  color: #18743a;
+}
+
+.badge-vermelho {
+  background: #ffe5e5;
+  color: #b32626;
+}
+
+.badge-azul {
+  background: #e4f1ff;
+  color: #2165a3;
+}
+
+/* ==============================
+   BOTÕES
+============================== */
+
+.acoes-card {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.acoes-card button {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 20px;
+  border-radius: 11px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn-reservar {
+  background: #ffe000;
+  color: #171717;
+  border: none;
+}
+
+.btn-conversar {
+  background: #222222;
+  color: #ffe000;
+  border: none;
+}
+
+@media (hover: hover) {
+  .btn-reservar:hover {
+    background: #f2d400;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .btn-conversar:hover {
+    background: #3b3b3b;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.acoes-card button:active {
+  transform: scale(0.95);
+  filter: brightness(0.92);
+}
+
+.acoes-card button:focus-visible,
+.btn-fechar:focus-visible {
+  outline: 3px solid #b49d00;
+  outline-offset: 3px;
+}
+
+/* ==============================
+   MODAL DE RESERVA
+============================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+
+  animation: aparecerFundo 0.25s ease;
+}
+
+.modal-conteudo {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+
+  animation: aparecerModal 0.35s ease;
+}
+
+@keyframes aparecerFundo {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes aparecerModal {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-icone {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  background: #fff4a8;
+  color: #222222;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.modal-conteudo h3 {
+  color: #222222;
+  margin-bottom: 12px;
+}
+
+.modal-conteudo p {
+  color: #666666;
+  line-height: 1.6;
+}
+
+.btn-fechar {
+  width: 100%;
+  padding: 13px;
+  margin-top: 15px;
+  background: #ffe000;
+  color: #222222;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-fechar:hover {
+  background: #f2d400;
+}
+
+.btn-fechar:active {
+  transform: scale(0.96);
+}
+
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+
+@media (max-width: 650px) {
+  .cardcaronas {
+    padding: 16px;
+  }
+
+  .card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .coluna-tempo {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .coluna-rota {
+    border-left: 2px solid #ffe000;
+    padding-left: 14px;
+  }
+
+  .coluna-info {
+    border-left: none;
+    border-top: 1px solid #eeeeee;
+    padding: 14px 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .acoes-card {
+    flex-direction: column;
+  }
+}
+
+/* ==============================
+   ACESSIBILIDADE
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cardcaronas,
+  .modal-backdrop,
+  .modal-conteudo,
+  .acoes-card button,
+  .btn-fechar {
+    animation: none !important;
+    transition: none !important;
+  }
+  .cardcaronas{
+    outline:4px solid red!important;
+  }
+}

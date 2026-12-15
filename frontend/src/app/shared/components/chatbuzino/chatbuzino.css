@@ -1,0 +1,263 @@
+/* =================================
+   CHAT BUZINÔ - IDENTIDADE VISUAL
+================================= */
+
+/* Estrutura geral */
+.chat-container {
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  padding: 30px;
+  box-sizing: border-box;
+  color: #252525;
+}
+
+/* Cabeçalho */
+.chat-header {
+  background-color: #FFDF00;
+  padding: 25px 35px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.chat-title h1 {
+  color: #252525;
+  margin: 0;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.chat-title p {
+  color: #333333;
+  margin: 6px 0 0;
+}
+
+/* Botão voltar */
+.btn-voltar {
+  background-color: #FFFFFF;
+  color: #252525;
+  padding: 12px 22px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-voltar:hover {
+  background-color: #FFF0A6;
+}
+
+/* Área principal */
+.chat-content {
+  max-width: 850px;
+  margin: auto;
+  background-color: #FFFFFF;
+  border-radius: 15px;
+  padding: 25px;
+  border: 1px solid #EEEEEE;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Informações do usuário */
+.conversation-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid #EEEEEE;
+  padding-bottom: 20px;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  background-color: #FFDF00;
+  color: #252525;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-info h2 {
+  font-size: 17px;
+  margin: 0 0 5px;
+}
+
+.user-info span {
+  color: #666666;
+  font-size: 13px;
+}
+
+.status {
+  color: #238747;
+  font-size: 13px;
+}
+
+/* Informações da viagem */
+.trip-info {
+  background-color: #FFF0A6;
+  border: 1px solid #E8D45A;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 20px 0;
+}
+
+.trip-info h3 {
+  margin-top: 0;
+  color: #252525;
+}
+
+.trip-info p {
+  font-size: 14px;
+}
+
+.free-ride {
+  color: #238747;
+  font-weight: bold;
+}
+
+/* Mensagens */
+.messages {
+  min-height: 220px;
+  padding: 15px 0;
+}
+
+.date-divider {
+  text-align: center;
+  color: #888888;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.message {
+  max-width: 75%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+
+.message p {
+  margin: 0 0 7px;
+  font-size: 14px;
+}
+
+.message span {
+  display: block;
+  text-align: right;
+  font-size: 11px;
+  color: #666666;
+}
+
+/* Mensagens recebidas */
+.received {
+  background-color: #FFF0A6;
+  border: 1px solid #E8D45A;
+}
+
+/* Mensagens enviadas */
+.sent {
+  background-color: #FFE36E;
+  border: 1px solid #FFD84D;
+  margin-left: auto;
+}
+
+/* Mensagens rápidas */
+.quick-messages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.quick-messages button {
+  background-color: #FFFFFF;
+  color: #252525;
+  border: 1px solid #E8D45A;
+  border-radius: 20px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.quick-messages button:hover {
+  background-color: #FFF0A6;
+}
+
+/* Campo de envio */
+.message-input {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid #EEEEEE;
+  padding-top: 20px;
+}
+
+.message-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #DDDDDD;
+  border-radius: 25px;
+  outline: none;
+  background-color: #FFFFFF;
+  color: #252525;
+}
+
+.message-input input:focus {
+  border-color: #E8D45A;
+}
+
+.message-input button {
+  background-color: #FFDF00;
+  color: #252525;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.message-input button:hover {
+  background-color: #FFD84D;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .chat-container {
+    padding: 12px;
+  }
+
+  .chat-header {
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .chat-title h1 {
+    font-size: 22px;
+  }
+
+  .chat-content {
+    padding: 15px;
+  }
+
+  .status {
+    display: none;
+  }
+
+  .message {
+    max-width: 90%;
+  }
+
+  .message-input button {
+    padding: 12px 18px;
+  }
+}
