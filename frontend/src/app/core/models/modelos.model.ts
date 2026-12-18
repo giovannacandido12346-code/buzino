@@ -1,21 +1,35 @@
 export type StatusCarona = 'Pendente' | 'Confirmada' | 'Recusada';
 
 export interface Opcoes {
-  //será usado nos cards de opções que serão colocados na pégina de procura e de "minhas caronas"
-  id: number;
+  id: string;
   nome: string;
   carro: string;
   placa: string;
-  avaliacao: number;
-  horariop: string; //no formato hh:mm
-  duracao: number; //duração em minutos
+  avaliacao?: number;
+  horariop: string;
+  duracao: number;
   data: string;
   partida: string;
   chegada: string;
   climatizacao: string;
-  confirmacao: StatusCarona;
+  confirmacao?: StatusCarona;
 }
 
+export interface ViagemApi {
+  _id: string;
+  id_motorista: string;
+  nome: string;
+  placa: string;
+  modelo_carro: string;
+  ano_carro: string;
+  ar_condicionado: boolean;
+  origem: string;
+  destino: string;
+  data_partida: string;
+  horario_partida: string;
+  duracao: string;
+  contribuicaopass: number;
+}
 export interface ProcurarViagem {
   partida: string;
   chegada: string;
