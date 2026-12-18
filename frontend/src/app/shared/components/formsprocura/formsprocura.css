@@ -20,6 +20,10 @@
   padding-bottom: 8px;
 }
 
+#data {
+  color: gray;
+}
+
 /* Layout em Grid para os campos lado a lado */
 .form-body {
   display: grid;
@@ -53,7 +57,9 @@
   font-size: 0.95rem;
   color: #37474f;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .input-carona::placeholder {
@@ -76,7 +82,10 @@
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease, opacity 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease,
+    opacity 0.2s ease;
 }
 
 .btn-procurar:hover:not(:disabled) {

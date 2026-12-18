@@ -1,10 +1,10 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
 import { CreateViagensDto } from './dto/create-viagens.dto';
 import { Viagens, ViagensDocument } from './schemas/viagens.schemas';
 import { BuscarViagensDto } from './dto/buscar-viagens.dto';
 import { UpdateViagensDto } from './dto/update-viagens.dto';
+import { Model } from 'mongoose';
 
 @Injectable()
 export class ViagensService {
@@ -80,17 +80,16 @@ export class ViagensService {
     const origem = filtros.cidade_origem.trim();
     const destino = filtros.cidade_destino.trim();
 
-    const consulta: any = {
-      origem: {
-        $regex: `(?:^|,\\s*)${this.escaparRegex(origem)}(?:\\s*-\\s*[A-Z]{2})?$`,
-        $options: 'i',
-      },
-
-      destino: {
-        $regex: `(?:^|,\\s*)${this.escaparRegex(destino)}(?:\\s*-\\s*[A-Z]{2})?$`,
-        $options: 'i',
-      },
-    };
+const consulta: Record<string, any> = {
+  origem: {
+    $regex: this.escaparRegex(origem),
+    $options: 'i',
+  },
+  destino: {
+    $regex: this.escaparRegex(destino),
+    $options: 'i',
+  },
+};
 
     if (filtros.data_partida) {
       const inicio = new Date(`${filtros.data_partida}T00:00:00.000Z`);
