@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { OpcoesService } from '../../../core/services/opcoes.service';
 import { Formsprocura } from '../formsprocura/formsprocura';
@@ -13,8 +13,11 @@ import { Opcoes, ProcurarViagem } from '../../../core/models/modelos.model';
   templateUrl: './pageprocura.html',
 })
 export class Pageprocura {
-  caronasEncontradas: Opcoes[] = [];
-  buscaRealizada: boolean = false;
+  // Signals: o app roda sem zone.js (zoneless), então o Angular só atualiza a tela
+  // quando um signal muda. Propriedades comuns alteradas dentro do subscribe() não redesenham a view.
+  readonly caronasEncontradas = signal<Opcoes[]>([]);
+  readonly buscaRealizada = signal(false);
+  readonly carregando = signal(false);
 
   constructor(
     private opcoesService: OpcoesService,
@@ -22,17 +25,21 @@ export class Pageprocura {
   ) {}
 
   onBuscar(filtros: ProcurarViagem): void {
+    this.buscaRealizada.set(false);
+    this.carregando.set(true);
     this.opcoesService.buscarCaronas(filtros).subscribe({
       next: (resultado) => {
-        this.caronasEncontradas = resultado;
-        this.buscaRealizada = true;
+        this.caronasEncontradas.set(resultado);
+        this.buscaRealizada.set(true);
+        this.carregando.set(false);
       },
 
       error: (erro) => {
         console.error('Erro ao buscar viagens:', erro);
 
-        this.caronasEncontradas = [];
-        this.buscaRealizada = true;
+        this.caronasEncontradas.set([]);
+        this.buscaRealizada.set(true);
+        this.carregando.set(false);
       },
     });
   }

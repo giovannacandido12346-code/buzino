@@ -9,7 +9,7 @@
 
   <div class="lista">
 
-    @for (opcoes of opcoesService.minhasCaronas(); track opcoes.id) {
+    @for (opcoes of opcoesService.minhasCaronas(); track opcoes._id) {
 
       <app-cardcaronas
         [opcoes]="opcoes"

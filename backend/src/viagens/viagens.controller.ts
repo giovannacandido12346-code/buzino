@@ -38,6 +38,7 @@ export class ViagensController {
     return this.viagensService.findOne(id);
   }
 
+  @Put(':id')
   updatePut(@Param('id') id: string, @Body() body: UpdateViagensDto) {
     return this.viagensService.updatePut(id, body);
   }

@@ -1,19 +1,21 @@
 <main class="container-busca">
-
   <app-formsprocura (buscar)="onBuscar($event)"></app-formsprocura>
 
   <div class="resultados">
-    @for (item of caronasEncontradas; track item.id) {
+    @if (carregando()) {
+      <p>Buscando caronas...</p>
+    }
+    @for (item of caronasEncontradas(); track item._id) {
       <app-cardcaronas
         [opcoes]="item"
         (reservar)="onReservar($event)"
-        (conversar)="onConversar($event)">
+        (conversar)="onConversar($event)"
+      >
       </app-cardcaronas>
     } @empty {
-      @if (buscaRealizada) {
+      @if (buscaRealizada()) {
         <p>Nenhuma carona encontrada para esse trajeto.</p>
       }
     }
   </div>
-
 </main>

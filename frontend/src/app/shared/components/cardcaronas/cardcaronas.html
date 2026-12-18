@@ -1,34 +1,34 @@
 <section
   class="cardcaronas"
-  [class.status-confirmada]="modoVisualizacao && opcoes.confirmacao === 'Confirmada'"
+  [class.status-confirmada]="modoVisualizacao && opcoes.statusReserva === 'Confirmada'"
 >
   @if (modoVisualizacao) {
     <div class="status-container">
       <span
         class="badge"
-        [class.badge-verde]="opcoes.confirmacao === 'Confirmada'"
-        [class.badge-vermelho]="opcoes.confirmacao === 'Recusada'"
+        [class.badge-verde]="opcoes.statusReserva === 'Confirmada'"
+        [class.badge-vermelho]="opcoes.statusReserva === 'Recusada'"
       >
-        {{ opcoes.confirmacao }}
+        {{ opcoes.statusReserva }}
       </span>
     </div>
   }
 
   <ul class="card">
     <li class="coluna-tempo">
-      <h3>{{ opcoes.data }}</h3>
-      <h3>{{ opcoes.horariop }}</h3>
+      <h3>{{ opcoes.data_partida }}</h3>
+      <h3>{{ opcoes.horario_partida }}</h3>
     </li>
 
     <li class="coluna-rota">
       <div class="ponto-rota">
         <span class="cidade">Origem</span>
-        <h3>{{ opcoes.partida }}</h3>
+        <h3>{{ opcoes.origem }}</h3>
       </div>
 
       <div class="ponto-rota">
         <span class="cidade">Destino</span>
-        <h3>{{ opcoes.chegada }}</h3>
+        <h3>{{ opcoes.destino }}</h3>
       </div>
     </li>
 
@@ -40,7 +40,7 @@
 
       <div class="info-item">
         <span class="label">Modelo</span>
-        <p>{{ opcoes.carro }}</p>
+        <p>{{ opcoes.modelo_carro }}</p>
       </div>
 
       <div class="info-item">
@@ -55,17 +55,18 @@
       <p>Mais detalhes</p>
       <strong>{{ opcoes.duracao }} min de viagem</strong>
       <br />
-      <strong>
-        Chegada às {{ opcoes.horariop | horarioc: opcoes.duracao }}
-      </strong>
+      <strong> Chegada às {{ opcoes.horario_partida | horarioc: opcoes.duracao }} </strong>
       <br />
 
       <div class="status-container">
         <span
           class="badge"
-          [class.badge-azul]="opcoes.climatizacao === 'Ar-condicionado'"
+          [class.badge-azul]="
+            (opcoes.ar_condicionado ? 'Ar-condicionado' : 'Sem ar-condicionado') ===
+            'Ar-condicionado'
+          "
         >
-          {{ opcoes.climatizacao }}
+          {{ opcoes.ar_condicionado ? 'Ar-condicionado' : 'Sem ar-condicionado' }}
         </span>
       </div>
     </li>
@@ -73,23 +74,13 @@
 
   @if (!modoVisualizacao) {
     <div class="acoes-card">
-      <button
-        type="button"
-        class="btn-reservar"
-        (click)="onReservar()"
-      >
-        Reservar
-      </button>
+      <button type="button" class="btn-reservar" (click)="onReservar()">Reservar</button>
     </div>
   }
 
   @if (modoVisualizacao) {
     <div class="acoes-card">
-      <button
-        type="button"
-        class="btn-conversar"
-        (click)="onConversar()"
-      >
+      <button type="button" class="btn-conversar" (click)="onConversar()">
         Conversar com motorista
       </button>
     </div>
@@ -105,14 +96,12 @@
 
       <p>
         Sua solicitação para a carona de
-        <strong>{{ opcoes.partida }}</strong> para
-        <strong>{{ opcoes.chegada }}</strong>
+        <strong>{{ opcoes.origem }}</strong> para
+        <strong>{{ opcoes.destino }}</strong>
         foi enviada com sucesso ao motorista.
       </p>
 
-      <button class="btn-fechar" (click)="fecharModal()">
-        Entendido
-      </button>
+      <button class="btn-fechar" (click)="fecharModal()">Entendido</button>
     </div>
   </div>
 }
