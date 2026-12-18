@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import * as bcrypt from 'bcrypt';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Passageiro, PassageiroDocument } from './schemas/passageiro.schema';
@@ -13,12 +14,14 @@ export class PassageiroService {
     private passageiroModel: Model<PassageiroDocument>,
   ) {}
 
+  async buscarPorId(id: string) { return this.passageiroModel.findById(id).exec(); }
+
   async listarTodos() {
     return this.passageiroModel.find().exec();
   }
 
   async criar(dadosPassageiro: CreatePassageiroDto) {
-    const novoPassageiro = new this.passageiroModel(dadosPassageiro);
+    const novoPassageiro = new this.passageiroModel({ ...dadosPassageiro, senha: await bcrypt.hash(dadosPassageiro.senha, 12) });
     return novoPassageiro.save();
   }
 

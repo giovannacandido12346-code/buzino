@@ -1,5 +1,5 @@
 <main class="dashboard-container">
-  <h1 class="page-title">Meus dados</h1>
+  <h1 class="page-title">{{ usuario?.perfil === 'motorista' ? 'Área do motorista' : 'Área do passageiro' }}</h1>
 
   @if (usuario) {
     <div class="item-text">
@@ -14,12 +14,20 @@
       <span>{{ usuario.email }}</span>
     </div>
 
+    <div class="item-text"><strong>Telefone</strong><br /><br /><span>{{ dadosPerfil()?.telefone || 'Não informado' }}</span></div>
+    <div class="item-text"><strong>Nascimento</strong><br /><br /><span>{{ dadosPerfil()?.nascimento ? (dadosPerfil()?.nascimento | date:'dd/MM/yyyy') : 'Não informado' }}</span></div>
     <div class="item-text">
-      <strong>Idade</strong>
+      <strong>Perfil</strong>
       <br /><br />
-      <span>{{ usuario.idade }} anos</span>
+      <span>{{ usuario.perfil === 'motorista' ? 'Motorista' : 'Passageiro' }}</span>
     </div>
 
+    @if (usuario.perfil === 'motorista') {
+      <div class="item-text"><strong>CNH</strong><br /><br /><span>{{ dadosPerfil()?.cnh || 'Não informado' }}</span></div>
+      <div class="item-text"><strong>Veículo</strong><br /><br /><span>{{ dadosPerfil()?.modelo || 'Não informado' }} · {{ dadosPerfil()?.placa || '' }}</span></div>
+    } @else {
+      <div class="item-text"><strong>CPF</strong><br /><br /><span>{{ dadosPerfil()?.cpf || 'Não informado' }}</span></div>
+    }
     <div class="item-text">
       <strong>Idioma</strong>
       <br /><br />

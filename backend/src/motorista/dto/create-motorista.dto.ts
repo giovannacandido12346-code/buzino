@@ -5,6 +5,7 @@ import {
   IsNotEmpty,
   IsNumber,
   IsString,
+  MinLength,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 
@@ -21,6 +22,10 @@ export class CreatemotoristaDto {
   @Type(() => Date)
   @IsNotEmpty()
   nascimento: Date;
+
+  @IsString()
+  @MinLength(8)
+  senha: string;
 
   @IsEmail()
   @IsNotEmpty()

@@ -1,6 +1,5 @@
 export type StatusCarona = 'Pendente' | 'Confirmada' | 'Recusada';
 
-/** Contrato HTTP: mantém os mesmos nomes do documento Viagens no NestJS. */
 export interface Viagem {
   _id: string;
   id_motorista: string;
@@ -15,23 +14,13 @@ export interface Viagem {
   horario_partida: string;
   duracao: string;
   contribuicaopass: number;
-  /** Campo temporário de apresentação para a reserva local. Não pertence à viagem persistida. */
   statusReserva?: StatusCarona;
 }
-
-/** Alias mantido para reduzir alterações em componentes já existentes. */
 export type Opcoes = Viagem;
-
-export interface ProcurarViagem {
-  partida: string;
-  chegada: string;
-  data?: string;
-}
-
+export interface ProcurarViagem { partida: string; chegada: string; data?: string; }
 export interface Usuario {
-  id: number;
+  id: string;
   nome: string;
   email: string;
-  senha: string;
-  idade: number;
+  perfil: 'motorista' | 'passageiro';
 }

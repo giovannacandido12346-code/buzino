@@ -3,20 +3,15 @@ import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../core/services/auth.service';
 
 export const authGuard: CanActivateFn = () => {
-
-  const authService = inject(AuthService);
+  const auth = inject(AuthService);
   const router = inject(Router);
+  return auth.estaAutenticado() ? true : router.createUrlTree(['/login']);
+};
 
-  if (authService.estaAutenticado()) {
-    return true;
-  }
-
-  return router.createUrlTree(
-  ['/'],
-  {
-    queryParams: {
-      login: 'true'
-    }
-  }
-);
+export const roleGuard: CanActivateFn = route => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  const perfil = route.data['perfil'] as string | undefined;
+  const usuario = auth.getUsuarioAtual();
+  return usuario && (!perfil || usuario.perfil === perfil) ? true : router.createUrlTree(['/dashboard']);
 };

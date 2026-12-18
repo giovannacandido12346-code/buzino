@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
 import { Opcoes } from '../../../core/models/modelos.model';
 import { HorariocPipe } from '../../../pipes/horarioc-pipe';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   imports: [CommonModule, HorariocPipe],
@@ -10,6 +11,8 @@ import { HorariocPipe } from '../../../pipes/horarioc-pipe';
   templateUrl: './cardcaronas.html',
 })
 export class Cardcaronas {
+  private readonly authService = inject(AuthService);
+  get podeReservar(): boolean { return this.authService.getUsuarioAtual()?.perfil === 'passageiro'; }
   @Input({ required: true }) opcoes!: Opcoes;
   @Input() modoVisualizacao: boolean = false;
 
@@ -56,7 +59,6 @@ export class Cardcaronas {
   onReservar(): void {
     this.tocarSom();
     this.reservar.emit(this.opcoes);
-    this.exibirModalSucesso = true;
   }
 
   onConversar(): void {

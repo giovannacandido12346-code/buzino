@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import * as bcrypt from 'bcrypt';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { CreatemotoristaDto } from './dto/create-motorista.dto';
@@ -13,7 +14,7 @@ export class MotoristaService {
   ) {}
 
   async create(createMotoristaDto: CreatemotoristaDto): Promise<MotoristaDocument> {
-    const novoMotorista = new this.motoristaModel(createMotoristaDto);
+    const novoMotorista = new this.motoristaModel({ ...createMotoristaDto, senha: await bcrypt.hash(createMotoristaDto.senha, 12) });
     return novoMotorista.save();
   }
 

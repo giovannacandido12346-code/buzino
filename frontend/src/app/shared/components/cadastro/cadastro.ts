@@ -1,155 +1,80 @@
 import { Component, inject } from '@angular/core';
-import {
-  AbstractControl,
-  FormBuilder,
-  ReactiveFormsModule,
-  ValidationErrors,
-  Validators
-} from '@angular/forms';
+import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AuthService } from '../../../core/services/auth.service';
+import { AuthService, PerfilUsuario } from '../../../core/services/auth.service';
 
 @Component({
-  selector: 'app-cadastro',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule
-  ],
-  templateUrl: './cadastro.html',
-  styleUrl: './cadastro.css'
+  selector: 'app-cadastro', standalone: true, imports: [ReactiveFormsModule],
+  templateUrl: './cadastro.html', styleUrl: './cadastro.css'
 })
 export class Cadastro {
-
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
-
   erroCadastro = '';
+  enviando = false;
 
   cadastroForm = this.fb.nonNullable.group({
+    perfil: ['passageiro' as PerfilUsuario, Validators.required],
+    nome: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(80)]],
+    email: ['', [Validators.required, Validators.email]],
+    senha: ['', [Validators.required, Validators.minLength(8)]],
+    confirmarSenha: ['', Validators.required],
+    nascimento: ['', Validators.required],
+    telefone: ['', Validators.required],
+    cpf: [''],
+    cnh: [''],
+    placa: [''],
+    modelo: [''],
+    ano: [new Date().getFullYear()],
+    ArCondicionado: [false],
+    termos: [false, Validators.requiredTrue],
+  }, { validators: this.senhasIguais });
 
-    nomeCompleto: ['', [
-      Validators.required,
-      Validators.minLength(3),
-      Validators.maxLength(50)
-    ]],
+  constructor() { this.atualizarValidacoesPerfil(); }
 
-    idade: [0, [
-      Validators.required,
-      Validators.min(18),
-      Validators.max(120)
-    ]],
-
-    email: ['', [
-      Validators.required,
-      Validators.email
-    ]],
-
-    senha: ['', [
-      Validators.required,
-      Validators.minLength(6)
-    ]],
-
-    confirmarSenha: ['', [
-      Validators.required
-    ]],
-
-    termos: [false, [
-      Validators.requiredTrue
-    ]]
-
-  }, {
-    validators: this.senhasIguais
-  });
-
-
-  /**
-   * Verifica se a senha e a confirmação
-   * são iguais.
-   */
-  senhasIguais(
-    control: AbstractControl
-  ): ValidationErrors | null {
-
+  senhasIguais(control: AbstractControl): ValidationErrors | null {
     const senha = control.get('senha')?.value;
-    const confirmarSenha = control.get('confirmarSenha')?.value;
-
-    if (!senha || !confirmarSenha) {
-      return null;
-    }
-
-    return senha === confirmarSenha
-      ? null
-      : { senhasDiferentes: true };
+    const confirmar = control.get('confirmarSenha')?.value;
+    return !senha || !confirmar || senha === confirmar ? null : { senhasDiferentes: true };
   }
 
+  alterarPerfil(perfil: PerfilUsuario): void {
+    this.cadastroForm.controls.perfil.setValue(perfil);
+    this.atualizarValidacoesPerfil();
+  }
 
-  /**
-   * Executado quando o usuário tenta
-   * criar a conta.
-   */
+  private atualizarValidacoesPerfil(): void {
+    const motorista = this.cadastroForm.controls.perfil.value === 'motorista';
+    const campos = motorista
+      ? { cpf: [], cnh: [Validators.required], placa: [Validators.required], modelo: [Validators.required], ano: [Validators.required, Validators.min(1950)] }
+      : { cpf: [Validators.required], cnh: [], placa: [], modelo: [], ano: [] };
+    for (const [nome, validadores] of Object.entries(campos)) {
+      const control = this.cadastroForm.get(nome);
+      control?.setValidators(validadores);
+      control?.updateValueAndValidity();
+    }
+  }
 
   cadastrar(): void {
-
-  if (this.cadastroForm.invalid) {
-    this.cadastroForm.markAllAsTouched();
-    return;
+    if (this.cadastroForm.invalid || this.enviando) {
+      this.cadastroForm.markAllAsTouched();
+      return;
+    }
+    this.enviando = true;
+    this.erroCadastro = '';
+    const { confirmarSenha, termos, ...dados } = this.cadastroForm.getRawValue();
+    this.authService.cadastrar(dados).subscribe({
+      next: sessao => {
+        this.enviando = false;
+        this.router.navigate([sessao.usuario.perfil === 'motorista' ? '/dashboard/motorista' : '/dashboard/passageiro']);
+      },
+      error: erro => {
+        this.enviando = false;
+        this.erroCadastro = erro?.error?.message ?? 'Não foi possível concluir o cadastro. Verifique os dados e tente novamente.';
+      }
+    });
   }
 
-  const dados = this.cadastroForm.getRawValue();
-
-  console.log('Dados do cadastro:', dados);
-
-  const sucesso = this.authService.cadastrar({
-    nome: dados.nomeCompleto,
-    email: dados.email,
-    senha: dados.senha,
-    idade: dados.idade
-  });
-
-  if (!sucesso) {
-    this.erroCadastro = 'Este e-mail já está cadastrado.';
-    return;
-  }
-
-  this.erroCadastro = '';
-
-  this.router.navigate(['/']).then(() => {
-  this.authService.abrirLogin();
-});
-}
-  
-  fecharCadastro(): void {
-    this.router.navigate(['/']);
-  }
-
-  get nomeCompleto() {
-    return this.cadastroForm.controls.nomeCompleto;
-  }
-
-
-  get idade() {
-    return this.cadastroForm.controls.idade;
-  }
-
-
-  get email() {
-    return this.cadastroForm.controls.email;
-  }
-
-
-  get senha() {
-    return this.cadastroForm.controls.senha;
-  }
-
-
-  get confirmarSenha() {
-    return this.cadastroForm.controls.confirmarSenha;
-  }
-
-
-  get termos() {
-    return this.cadastroForm.controls.termos;
-  }
-
+  fecharCadastro(): void { this.router.navigate(['/']); }
 }

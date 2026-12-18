@@ -16,6 +16,8 @@ export class Header {
 
   @Output() abrirLogin = new EventEmitter<void>();
 
+  perfilAtual(): string | undefined { return this.authService.getUsuarioAtual()?.perfil; }
+
   estaAutenticado(): boolean {
   return this.authService.estaAutenticado();
 }

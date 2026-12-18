@@ -16,7 +16,7 @@ export class Home {
 
  encontrarCorrida(): void {
   if (!this.authService.estaAutenticado()) {
-    this.authService.abrirLogin();
+    this.router.navigate(['/login']);
     return;
   }
 

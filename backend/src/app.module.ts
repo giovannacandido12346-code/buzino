@@ -8,6 +8,8 @@ import { MotoristaModule } from './motorista/motorista.module';
 import { CartaoDebitoModule } from './cartao-debito/cartao-debito.module';
 import { TransacoesModule } from './transacoes/transacoes.module';
 import { ViagensModule } from './viagens/viagens.module';
+import { AuthModule } from './auth/auth.module';
+import { ReservasModule } from './reservas/reservas.module';
 
 @Module({
   imports: [
@@ -26,6 +28,8 @@ import { ViagensModule } from './viagens/viagens.module';
         },
       }),
     }),
+    AuthModule,
+    ReservasModule,
     PassageiroModule,
     MotoristaModule,
     CartaoDebitoModule,

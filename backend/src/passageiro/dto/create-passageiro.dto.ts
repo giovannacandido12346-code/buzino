@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, IsEmail, IsDateString, IsOptional, IsObject } from 'class-validator';
+import { IsString, IsNotEmpty, IsEmail, IsDateString, IsOptional, IsObject, MinLength } from 'class-validator';
 
 export class CreatePassageiroDto {
   @IsString()
@@ -12,6 +12,10 @@ export class CreatePassageiroDto {
   @IsDateString()
   @IsNotEmpty()
   nascimento: string;
+
+  @IsString()
+  @MinLength(8)
+  senha: string;
 
   @IsEmail()
   @IsNotEmpty()

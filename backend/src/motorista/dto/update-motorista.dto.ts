@@ -1,4 +1,4 @@
-import { PartialType } from '@nestjs/mapped-types';
+import { PartialType, OmitType } from '@nestjs/mapped-types';
 import { CreatemotoristaDto } from './create-motorista.dto';
 
-export class UpdateMotoristaDto extends PartialType(CreatemotoristaDto) {}
+export class UpdateMotoristaDto extends PartialType(OmitType(CreatemotoristaDto, ['senha'] as const)) {}

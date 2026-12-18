@@ -74,7 +74,11 @@
 
   @if (!modoVisualizacao) {
     <div class="acoes-card">
-      <button type="button" class="btn-reservar" (click)="onReservar()">Reservar</button>
+      @if (podeReservar) {
+        <button type="button" class="btn-reservar" (click)="onReservar()">Reservar</button>
+      } @else {
+        <span class="label">A reserva está disponível para passageiros.</span>
+      }
     </div>
   }
 

@@ -1,131 +1,94 @@
-import { Inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { Inject, Injectable, PLATFORM_ID, signal, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { Observable, tap } from 'rxjs';
 import { Usuario } from '../models/modelos.model';
 
-@Injectable({
-  providedIn: 'root'
-})
+export type PerfilUsuario = 'motorista' | 'passageiro';
+export interface SessaoAuth {
+  access_token: string;
+  token_type: 'Bearer';
+  expires_in: number;
+  usuario: { sub: string; nome: string; email: string; perfil: PerfilUsuario };
+}
+
+@Injectable({ providedIn: 'root' })
 export class AuthService {
-
-  private readonly STORAGE_KEY = 'buzino-usuarios';
-  private readonly SESSION_KEY = 'buzino-usuario';
-
+  private readonly http = inject(HttpClient);
+  private readonly apiUrl = 'http://localhost:3000/auth';
+  private readonly TOKEN_KEY = 'buzino-access-token';
+  private readonly USER_KEY = 'buzino-usuario';
   private readonly browser: boolean;
+  private readonly usuarioAtual = signal<Usuario | null>(null);
+  readonly loginModalAberto = signal(false);
 
-  private usuarios = signal<Usuario[]>([]);
-  private usuarioAtual = signal<Usuario | null>(null);
-
-  constructor(
-    @Inject(PLATFORM_ID) platformId: object
-  ) {
+  constructor(@Inject(PLATFORM_ID) platformId: object) {
     this.browser = isPlatformBrowser(platformId);
-
     if (this.browser) {
-      this.carregarDados();
+      const rawUser = localStorage.getItem(this.USER_KEY);
+      const token = localStorage.getItem(this.TOKEN_KEY);
+      if (rawUser && token && this.tokenValido(token)) {
+        try { this.usuarioAtual.set(JSON.parse(rawUser) as Usuario); }
+        catch { this.limparSessao(); }
+      } else if (token || rawUser) {
+        this.limparSessao();
+      }
     }
   }
 
-  cadastrar(dados: Omit<Usuario, 'id'>): boolean {
-
-  const usuarios = this.usuarios();
-
-  const emailExiste = usuarios.some(
-    usuario => usuario.email.toLowerCase() === dados.email.toLowerCase()
-  );
-
-  if (emailExiste) {
-    return false;
+  cadastrar(dados: Record<string, unknown>): Observable<SessaoAuth> {
+    return this.http.post<SessaoAuth>(`${this.apiUrl}/register`, dados).pipe(tap(sessao => this.salvarSessao(sessao)));
   }
 
-  const novoUsuario: Usuario = {
-    id: Date.now(),
-    ...dados
-  };
-
-  const novaLista = [...usuarios, novoUsuario];
-
-  this.usuarios.set(novaLista);
-
-  this.salvarUsuarios();
-
-  return true;
-}
-
-login(email: string, senha: string): boolean {
-
-  const usuario = this.usuarios().find(
-    usuario =>
-      usuario.email.toLowerCase() === email.toLowerCase() &&
-      usuario.senha === senha
-  );
-
-  if (!usuario) {
-    return false;
+  login(email: string, senha: string): Observable<SessaoAuth> {
+    return this.http.post<SessaoAuth>(`${this.apiUrl}/login`, { email, senha }).pipe(tap(sessao => this.salvarSessao(sessao)));
   }
 
-  this.usuarioAtual.set(usuario);
-
-  if (this.browser) {
-    localStorage.setItem(
-      this.SESSION_KEY,
-      JSON.stringify(usuario)
-    );
-  }
-
-  return true;
-}
-
-logout(): void {
-
-  this.usuarioAtual.set(null);
-
-  if (this.browser) {
-    localStorage.removeItem(this.SESSION_KEY);
-        }
+  private salvarSessao(sessao: SessaoAuth): void {
+    const usuario: Usuario = {
+      id: sessao.usuario.sub,
+      nome: sessao.usuario.nome,
+      email: sessao.usuario.email,
+      perfil: sessao.usuario.perfil,
+    };
+    this.usuarioAtual.set(usuario);
+    if (this.browser) {
+      localStorage.setItem(this.TOKEN_KEY, sessao.access_token);
+      localStorage.setItem(this.USER_KEY, JSON.stringify(usuario));
     }
-    estaAutenticado(): boolean {
-  return this.usuarioAtual() !== null;
-}
-
-getUsuarioAtual(): Usuario | null {
-  return this.usuarioAtual();
-}
-
-private carregarDados(): void {
-
-  const usuariosSalvos = localStorage.getItem(this.STORAGE_KEY);
-
-  if (usuariosSalvos) {
-    this.usuarios.set(JSON.parse(usuariosSalvos));
   }
 
-  const usuarioSalvo = localStorage.getItem(this.SESSION_KEY);
+  carregarPerfil(): Observable<Record<string, unknown>> { return this.http.get<Record<string, unknown>>(`${this.apiUrl}/me`); }
 
-  if (usuarioSalvo) {
-    this.usuarioAtual.set(JSON.parse(usuarioSalvo));
-  }
-}
-
-private salvarUsuarios(): void {
-
-  if (!this.browser) {
-    return;
+  logout(): void {
+    this.usuarioAtual.set(null);
+    this.limparSessao();
   }
 
-  localStorage.setItem(
-    this.STORAGE_KEY,
-    JSON.stringify(this.usuarios())
-  );
-}
+  private limparSessao(): void {
+    if (this.browser) {
+      localStorage.removeItem(this.TOKEN_KEY);
+      localStorage.removeItem(this.USER_KEY);
+    }
+  }
 
-loginModalAberto = signal(false);
+  private tokenValido(token: string): boolean {
+    try {
+      const parte = token.split('.')[1];
+      if (!parte) return false;
+      const normalizada = parte.replace(/-/g, '+').replace(/_/g, '/');
+      const payload = JSON.parse(atob(normalizada)) as { exp?: number };
+      return !!payload.exp && payload.exp * 1000 > Date.now();
+    } catch { return false; }
+  }
 
-abrirLogin(): void {
-  this.loginModalAberto.set(true);
-}
-
-fecharLogin(): void {
-  this.loginModalAberto.set(false);
-}
-
+  getToken(): string | null {
+    if (!this.browser) return null;
+    const token = localStorage.getItem(this.TOKEN_KEY);
+    return token && this.tokenValido(token) ? token : null;
+  }
+  estaAutenticado(): boolean { return !!this.getToken() && this.usuarioAtual() !== null; }
+  getUsuarioAtual(): Usuario | null { return this.usuarioAtual(); }
+  abrirLogin(): void { this.loginModalAberto.set(true); }
+  fecharLogin(): void { this.loginModalAberto.set(false); }
 }

@@ -5,7 +5,7 @@ import { Document } from 'mongoose';
 
 export type PassageiroDocument = HydratedDocument<Passageiro>;
 
-@Schema({ collection: 'passageiro', timestamps: true })
+@Schema({ collection: 'passageiros', timestamps: true })
 export class Passageiro extends Document {
   //  @Prop({ required: false })
   //  _id: string;
@@ -27,8 +27,11 @@ export class Passageiro extends Document {
     uf?: string;
   };
 
-  @Prop({ required: true })
+  @Prop({ required: true, unique: true, lowercase: true, trim: true })
   email: string;
+
+  @Prop({ required: true, select: false })
+  senha: string;
 
   @Prop({ required: true })
   telefone: string;

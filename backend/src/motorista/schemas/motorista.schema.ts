@@ -3,7 +3,7 @@ import { HydratedDocument } from 'mongoose';
 
 export type MotoristaDocument = HydratedDocument<Motorista>;
 
-@Schema({ collection: 'motorista', timestamps: true })
+@Schema({ collection: 'motoristas', timestamps: true })
 export class Motorista {
   @Prop({ required: true })
   nome: string;
@@ -14,8 +14,11 @@ export class Motorista {
   @Prop({ required: true })
   nascimento: Date;
 
-  @Prop({ required: true, unique: true })
+  @Prop({ required: true, unique: true, lowercase: true, trim: true })
   email: string;
+
+  @Prop({ required: true, select: false })
+  senha: string;
 
   @Prop({ required: true })
   telefone: string;

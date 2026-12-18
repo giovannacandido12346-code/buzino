@@ -45,8 +45,10 @@ export class Pageprocura {
   }
 
   onReservar(opcoes: Opcoes): void {
-    this.opcoesService.reservarCarona(opcoes);
-    alert(`Carona de ${opcoes.nome} reservada com sucesso!`);
+    this.opcoesService.reservarCarona(opcoes).subscribe({
+      next: () => alert(`Carona de ${opcoes.nome} reservada com sucesso!`),
+      error: erro => alert(erro?.error?.message ?? 'Não foi possível reservar esta carona.'),
+    });
   }
 
   onConversar(opcoes: Opcoes): void {

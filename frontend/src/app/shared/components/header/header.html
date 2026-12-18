@@ -6,12 +6,12 @@
   <div class="header-right">
     <nav class="nav">
       <!-- Link estilizado como botão destacado -->
-      <a routerLink="/home" routerLinkActive="ativo" class="btn-home"> Inicio </a>
+      <a routerLink="/" routerLinkActive="ativo" class="btn-home"> Inicio </a>
       <a routerLink="/suporte" routerLinkActive="ativo" class="btn-suporte"> Suporte </a>
     </nav>
 
     @if (!estaAutenticado()) {
-      <button type="button" class="btn-login" (click)="abrirLoginModal()">Acessar</button>
+      <a routerLink="/login" class="btn-login">Usuário</a>
     }
 
     @if (estaAutenticado()) {
@@ -35,10 +35,10 @@
         <!-- Menu Popover / Dropdown -->
         @if (menuAberto) {
           <div class="dropdown-menu">
-            <a routerLink="/dashboard" (click)="fecharMenu()" class="dropdown-item"> Meus dados </a>
-            <a routerLink="/minhas-caronas" (click)="fecharMenu()" class="dropdown-item">
-              Minhas caronas
-            </a>
+            <a [routerLink]="perfilAtual() === 'motorista' ? '/dashboard/motorista' : '/dashboard/passageiro'" (click)="fecharMenu()" class="dropdown-item"> Meus dados </a>
+            @if (perfilAtual() === 'passageiro') {
+              <a routerLink="/minhas-caronas" (click)="fecharMenu()" class="dropdown-item">Minhas caronas</a>
+            }
             <hr class="dropdown-divider" />
             <button type="button" (click)="logout()" class="dropdown-item item-sair">Sair</button>
           </div>

@@ -1,167 +1,42 @@
 <div class="cadastro-page">
   <div class="cadastro-card">
-    <button
-      type="button"
-      class="btn-fechar"
-      aria-label="Fechar cadastro"
-      title="Voltar para a página inicial"
-      (click)="fecharCadastro()"
-    >
-      &times;
-    </button>
-
+    <button type="button" class="btn-fechar" aria-label="Fechar cadastro" (click)="fecharCadastro()">&times;</button>
     <div class="cadastro-header">
-      <h1>Boas vindas ao Buzinô!</h1>
-
-      <p>Cadastre-se para encontrar sua próxima carona :D</p>
+      <h1>Boas-vindas ao Buzinô!</h1>
+      <p>Escolha como deseja participar da comunidade.</p>
     </div>
 
     <form [formGroup]="cadastroForm" (ngSubmit)="cadastrar()" class="cadastro-form">
-      <!-- NOME COMPLETO -->
-
       <div class="form-group">
-        <label for="nomeCompleto"> Nome completo </label>
-
-        <input
-          id="nomeCompleto"
-          type="text"
-          formControlName="nomeCompleto"
-          placeholder="Digite seu nome completo"
-          autocomplete="name"
-        />
-
-        @if (nomeCompleto.touched && nomeCompleto.hasError('required')) {
-          <span class="erro"> O nome completo é obrigatório. </span>
-        }
-
-        @if (nomeCompleto.touched && nomeCompleto.hasError('minlength')) {
-          <span class="erro"> Digite pelo menos 3 caracteres. </span>
-        }
-        @if (nomeCompleto.touched && nomeCompleto.hasError('maxlength')) {
-          <span class="erro"> Digite no máximo 50 caracteres. </span>
-        }
+        <label for="perfil">Quero me cadastrar como</label>
+        <select id="perfil" formControlName="perfil" (change)="alterarPerfil($any($event.target).value)">
+          <option value="passageiro">Passageiro</option>
+          <option value="motorista">Motorista</option>
+        </select>
       </div>
 
-      <!-- IDADE -->
+      <div class="form-group"><label for="nome">Nome completo</label><input id="nome" formControlName="nome" autocomplete="name" placeholder="Digite seu nome completo" /></div>
+      <div class="form-group"><label for="email">E-mail</label><input id="email" type="email" formControlName="email" autocomplete="email" placeholder="Digite seu e-mail" /></div>
+      <div class="form-group"><label for="nascimento">Data de nascimento</label><input id="nascimento" type="date" formControlName="nascimento" /></div>
+      <div class="form-group"><label for="telefone">Telefone</label><input id="telefone" formControlName="telefone" autocomplete="tel" placeholder="(00) 00000-0000" /></div>
 
-      <div class="form-group">
-        <label for="idade"> Idade </label>
+      @if (cadastroForm.controls.perfil.value === 'passageiro') {
+        <div class="form-group"><label for="cpf">CPF</label><input id="cpf" formControlName="cpf" placeholder="Digite seu CPF" /></div>
+      } @else {
+        <div class="form-group"><label for="cnh">CNH</label><input id="cnh" formControlName="cnh" placeholder="Número da CNH" /></div>
+        <div class="form-group"><label for="placa">Placa do veículo</label><input id="placa" formControlName="placa" placeholder="ABC1D23" /></div>
+        <div class="form-group"><label for="modelo">Modelo do veículo</label><input id="modelo" formControlName="modelo" placeholder="Ex.: Honda Civic" /></div>
+        <div class="form-group"><label for="ano">Ano do veículo</label><input id="ano" type="number" formControlName="ano" /></div>
+        <label class="checkbox-container"><input type="checkbox" formControlName="ArCondicionado" /> Possui ar-condicionado</label>
+      }
 
-        <input
-          id="idade"
-          type="number"
-          formControlName="idade"
-          placeholder="Digite sua idade"
-          min="18"
-          max="120"
-          inputmode="numeric"
-        />
+      <div class="form-group"><label for="senha">Senha (mínimo de 8 caracteres)</label><input id="senha" type="password" formControlName="senha" autocomplete="new-password" /></div>
+      <div class="form-group"><label for="confirmarSenha">Confirmar senha</label><input id="confirmarSenha" type="password" formControlName="confirmarSenha" autocomplete="new-password" /></div>
+      @if (cadastroForm.hasError('senhasDiferentes') && cadastroForm.controls.confirmarSenha.touched) { <span class="erro">As senhas não coincidem.</span> }
 
-        @if (idade.touched && idade.hasError('required')) {
-          <span class="erro"> A idade é obrigatória. </span>
-        }
-
-        @if (idade.touched && idade.hasError('min')) {
-          <span class="erro"> Você precisa ter 18 anos ou mais para se cadastrar. </span>
-        }
-        @if (idade.touched && idade.hasError('max')) {
-          <span class="erro"> Você precisa ter no máximo 120 anos para se cadastrar. </span>
-        }
-      </div>
-
-      <!-- EMAIL -->
-
-      <div class="form-group">
-        <label for="email"> E-mail </label>
-
-        <input
-          id="email"
-          type="email"
-          formControlName="email"
-          placeholder="Digite seu e-mail"
-          autocomplete="email"
-        />
-
-        @if (email.touched && email.hasError('required')) {
-          <span class="erro"> O e-mail é obrigatório. </span>
-        }
-
-        @if (email.touched && email.hasError('email')) {
-          <span class="erro"> Digite um e-mail válido. </span>
-        }
-      </div>
-
-      <!-- SENHA -->
-
-      <div class="form-group">
-        <label for="senha"> Senha </label>
-
-        <input
-          id="senha"
-          type="password"
-          formControlName="senha"
-          placeholder="Crie uma senha"
-          autocomplete="new-password"
-        />
-
-        @if (senha.touched && senha.hasError('required')) {
-          <span class="erro"> A senha é obrigatória. </span>
-        }
-
-        @if (senha.touched && senha.hasError('minlength')) {
-          <span class="erro"> A senha deve ter pelo menos 6 caracteres. </span>
-        }
-      </div>
-
-      <!-- CONFIRMAÇÃO DE SENHA -->
-
-      <div class="form-group">
-        <label for="confirmarSenha"> Confirmar senha </label>
-
-        <input
-          id="confirmarSenha"
-          type="password"
-          formControlName="confirmarSenha"
-          placeholder="Digite a senha novamente"
-          autocomplete="new-password"
-        />
-
-        @if (confirmarSenha.touched && confirmarSenha.hasError('required')) {
-          <span class="erro"> A confirmação da senha é obrigatória. </span>
-        }
-
-        @if (confirmarSenha.touched && cadastroForm.hasError('senhasDiferentes')) {
-          <span class="erro"> As senhas não coincidem. </span>
-        }
-      </div>
-
-      <!-- TERMOS -->
-
-      <div class="termos-group">
-        <label class="checkbox-container">
-          <input type="checkbox" formControlName="termos" />
-
-          <span class="checkmark"></span>
-
-          <span class="termos-texto">
-            Eu concordo com os
-            <a href="#" (click)="$event.preventDefault()"> Termos de Uso </a>
-            e a
-            <a href="#" (click)="$event.preventDefault()"> Política de Privacidade </a>
-            do Buzinô.
-          </span>
-        </label>
-
-        @if (termos.touched && termos.hasError('required')) {
-          <span class="erro"> Você precisa aceitar os termos para continuar. </span>
-        }
-      </div>
-
-      <!-- CRIAR CONTA -->
-
-      <button type="submit" class="btn-cadastrar" [disabled]="cadastroForm.invalid">
-        Criar conta
-      </button>
+      <label class="checkbox-container"><input type="checkbox" formControlName="termos" /> Concordo com os Termos de Uso e a Política de Privacidade.</label>
+      @if (erroCadastro) { <span class="erro">{{ erroCadastro }}</span> }
+      <button type="submit" class="btn-cadastrar" [disabled]="cadastroForm.invalid || enviando">{{ enviando ? 'Criando conta...' : 'Criar conta' }}</button>
     </form>
   </div>
 </div>
