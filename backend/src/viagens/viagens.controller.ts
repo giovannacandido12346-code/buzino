@@ -19,8 +19,23 @@ import { BuscarViagensDto } from './dto/buscar-viagens.dto';
 
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { Roles, RolesGuard } from '../auth/guards/roles.guard';
-import { CurrentUser, type AuthenticatedUser } from '../auth/decorators/current-user.decorator';
+import {
+  CurrentUser,
+  type AuthenticatedUser,
+} from '../auth/decorators/current-user.decorator';
 
+import {
+  ApiTags,
+  ApiBearerAuth,
+  ApiOperation,
+  ApiResponse,
+  ApiParam,
+} from '@nestjs/swagger';
+
+@Controller('viagens')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@ApiTags('Viagens')
+@ApiBearerAuth()
 @Controller('viagens')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class ViagensController {
@@ -28,12 +43,23 @@ export class ViagensController {
 
   @Post()
   @Roles('motorista')
-  create(@Body() createViagensDto: CreateViagensDto, @CurrentUser() user: AuthenticatedUser) {
-    if (createViagensDto.id_motorista !== user.sub) throw new ForbiddenException('A viagem deve pertencer ao motorista autenticado.');
+  @ApiOperation({ summary: 'Cadastrar uma nova viagem' })
+  @ApiResponse({ status: 201, description: 'Viagem cadastrada com sucesso.' })
+  @ApiResponse({ status: 403, description: 'Acesso não autorizado.' })
+  create(
+    @Body() createViagensDto: CreateViagensDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    if (createViagensDto.id_motorista !== user.sub)
+      throw new ForbiddenException(
+        'A viagem deve pertencer ao motorista autenticado.',
+      );
     return this.viagensService.create(createViagensDto);
   }
 
   @Get()
+  @ApiOperation({ summary: 'Listar todas as viagens' })
+  @ApiResponse({ status: 200, description: 'Lista de viagens retornada.' })
   findAll() {
     return this.viagensService.findAll();
   }
@@ -50,9 +76,16 @@ export class ViagensController {
 
   @Put(':id')
   @Roles('motorista')
-  async updatePut(@Param('id') id: string, @Body() body: UpdateViagensDto, @CurrentUser() user: AuthenticatedUser) {
+  async updatePut(
+    @Param('id') id: string,
+    @Body() body: UpdateViagensDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
     const atual = await this.viagensService.findOne(id);
-    if (atual.id_motorista !== user.sub) throw new ForbiddenException('Você só pode alterar suas próprias viagens.');
+    if (atual.id_motorista !== user.sub)
+      throw new ForbiddenException(
+        'Você só pode alterar suas próprias viagens.',
+      );
     const dados = { ...body };
     delete dados.id_motorista;
     return this.viagensService.updatePut(id, dados);
@@ -60,9 +93,16 @@ export class ViagensController {
 
   @Patch(':id')
   @Roles('motorista')
-  async updatePatch(@Param('id') id: string, @Body() body: UpdateViagensDto, @CurrentUser() user: AuthenticatedUser) {
+  async updatePatch(
+    @Param('id') id: string,
+    @Body() body: UpdateViagensDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
     const atual = await this.viagensService.findOne(id);
-    if (atual.id_motorista !== user.sub) throw new ForbiddenException('Você só pode alterar suas próprias viagens.');
+    if (atual.id_motorista !== user.sub)
+      throw new ForbiddenException(
+        'Você só pode alterar suas próprias viagens.',
+      );
     const dados = { ...body };
     delete dados.id_motorista;
     return this.viagensService.updatePatch(id, dados);
@@ -70,9 +110,15 @@ export class ViagensController {
 
   @Delete(':id')
   @Roles('motorista')
-  async remove(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
+  async remove(
+    @Param('id') id: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
     const atual = await this.viagensService.findOne(id);
-    if (atual.id_motorista !== user.sub) throw new ForbiddenException('Você só pode remover suas próprias viagens.');
+    if (atual.id_motorista !== user.sub)
+      throw new ForbiddenException(
+        'Você só pode remover suas próprias viagens.',
+      );
     return this.viagensService.remove(id);
   }
 }

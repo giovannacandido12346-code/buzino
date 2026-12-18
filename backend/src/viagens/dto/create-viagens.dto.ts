@@ -1,3 +1,31 @@
+import { ApiProperty } from '@nestjs/swagger';
+
+export class CreatePassageiroDto {
+  @ApiProperty({ description: 'Nome completo do passageiro' })
+  nome: string;
+
+  @ApiProperty({ description: 'CPF do passageiro' })
+  cpf: string;
+
+  @ApiProperty({
+    description: 'Data de nascimento',
+    example: '2000-05-20',
+  })
+  nascimento: string;
+
+  @ApiProperty({
+    description: 'Senha com no mínimo 8 caracteres',
+    minLength: 8,
+  })
+  senha: string;
+
+  @ApiProperty({ description: 'E-mail do passageiro' })
+  email: string;
+
+  @ApiProperty({ description: 'Telefone do passageiro' })
+  telefone: string;
+}
+
 import {
   IsBoolean,
   IsDateString,
