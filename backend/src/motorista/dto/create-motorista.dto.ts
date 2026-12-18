@@ -1,4 +1,11 @@
-import { IsBoolean, IsDate, IsEmail, IsNotEmpty, IsNumber, IsString } from 'class-validator';
+import {
+  IsBoolean,
+  IsDate,
+  IsEmail,
+  IsNotEmpty,
+  IsNumber,
+  IsString,
+} from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class CreatemotoristaDto {
@@ -6,9 +13,9 @@ export class CreatemotoristaDto {
   @IsNotEmpty()
   nome: string;
 
-   @IsNumber()
+  @IsString()
   @IsNotEmpty()
-  cnh: number;
+  cnh: string;
 
   @IsDate()
   @Type(() => Date)
@@ -23,7 +30,7 @@ export class CreatemotoristaDto {
   @IsNotEmpty()
   telefone: string;
 
-   @IsString()
+  @IsString()
   @IsNotEmpty()
   placa: string;
 

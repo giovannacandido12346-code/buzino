@@ -2,6 +2,7 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
+import { ProcurarViagem } from '../../../core/models/modelos.model';
 
 @Component({
   imports: [ReactiveFormsModule, FontAwesomeModule],
@@ -10,16 +11,17 @@ import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
   templateUrl: './formsprocura.html',
 })
 export class Formsprocura {
-faMagnifyingGlass = faMagnifyingGlass;
+  faMagnifyingGlass = faMagnifyingGlass;
 
-  @Output() buscar = new EventEmitter<{ partida: string, chegada: string}>();
+  @Output() buscar = new EventEmitter<ProcurarViagem>();
 
   buscaForm: FormGroup;
 
   constructor(private fb: FormBuilder) {
     this.buscaForm = this.fb.group({
       partida: ['', Validators.required],
-      chegada: ['', Validators.required]
+      chegada: ['', Validators.required],
+      data: [''],
     });
   }
 

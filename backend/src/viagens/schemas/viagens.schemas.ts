@@ -27,6 +27,9 @@ export class Viagens {
   origem: string;
 
   @Prop({ required: true })
+  data_partida: Date;
+
+  @Prop({ required: true })
   horario_partida: string;
 
   @Prop({ required: true })
@@ -37,9 +40,6 @@ export class Viagens {
 
   @Prop({ required: true })
   contribuicaopass: number;
-
-  @Prop({ required: true })
-  confirmacao: boolean;
 }
 
 export const ViagensSchema = SchemaFactory.createForClass(Viagens);

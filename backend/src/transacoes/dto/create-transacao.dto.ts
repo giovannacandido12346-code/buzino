@@ -1,8 +1,36 @@
+import {
+  IsDateString,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Min,
+} from 'class-validator';
+import { Type } from 'class-transformer';
+
 export class CreateTransacaoDto {
-  id_cartao: number;
-  id_passageiro: number;
-  id_minhaviagem: number;
+  @IsString()
+  @IsNotEmpty()
+  id_cartao: string;
+
+  @IsString()
+  @IsNotEmpty()
+  id_passageiro: string;
+
+  @IsString()
+  @IsNotEmpty()
+  id_minhaviagem: string;
+
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0)
   contribuicaopass: number;
+
+  @IsString()
+  @IsNotEmpty()
   detalhes: string;
-  hora_pagamento?: string; // opcional: se não vier, o service preenche com a hora atual
+
+  @IsOptional()
+  @IsDateString()
+  hora_pagamento?: string;
 }

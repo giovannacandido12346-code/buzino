@@ -1,16 +1,16 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { Opcoes } from '../../../core/models/modelos.model';
 import { OpcoesService } from '../../../core/services/opcoes.service';
 import { Formsprocura } from '../formsprocura/formsprocura';
 import { Cardcaronas } from '../cardcaronas/cardcaronas';
+import { Opcoes, ProcurarViagem } from '../../../core/models/modelos.model';
 
 @Component({
   imports: [Formsprocura, Cardcaronas],
   standalone: true,
   selector: 'app-pageprocura',
   styleUrl: './pageprocura.css',
-  templateUrl: './pageprocura.html'
+  templateUrl: './pageprocura.html',
 })
 export class Pageprocura {
   caronasEncontradas: Opcoes[] = [];
@@ -18,16 +18,23 @@ export class Pageprocura {
 
   constructor(
     private opcoesService: OpcoesService,
-    private router: Router
+    private router: Router,
   ) {}
 
-  onBuscar(filtros: { partida: string; chegada: string }): void {
-    this.caronasEncontradas = this.opcoesService.buscarCaronas(
-      filtros.partida,
-      filtros.chegada
-    );
+  onBuscar(filtros: ProcurarViagem): void {
+    this.opcoesService.buscarCaronas(filtros).subscribe({
+      next: (resultado) => {
+        this.caronasEncontradas = resultado;
+        this.buscaRealizada = true;
+      },
 
-    this.buscaRealizada = true;
+      error: (erro) => {
+        console.error('Erro ao buscar viagens:', erro);
+
+        this.caronasEncontradas = [];
+        this.buscaRealizada = true;
+      },
+    });
   }
 
   onReservar(opcoes: Opcoes): void {
@@ -37,7 +44,7 @@ export class Pageprocura {
 
   onConversar(opcoes: Opcoes): void {
     this.router.navigate(['/chatbuzino'], {
-      state: { carona: opcoes }
+      state: { carona: opcoes },
     });
   }
 }

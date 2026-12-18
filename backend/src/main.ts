@@ -8,7 +8,6 @@ async function bootstrap() {
 
   const app = await NestFactory.create(AppModule);
 
-  // Isso permite que os DTOs com class-validator sejam utilizados globalmente.
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -17,5 +16,9 @@ async function bootstrap() {
   );
 
   await app.listen(process.env.PORT ?? 3000);
+
+  app.enableCors({
+    origin: 'http://localhost:4200',
+  });
 }
 void bootstrap();

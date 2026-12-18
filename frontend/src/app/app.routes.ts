@@ -9,47 +9,47 @@ import { authGuard } from './guards/auth.guard';
 import { Chatbuzino } from './shared/components/chatbuzino/chatbuzino';
 
 export const routes: Routes = [
-  { 
-    path: '', 
+  {
+    path: '',
     component: Home,
-    title: 'Buzinô - Suas caronas simples e econômicas'
+    title: 'Buzinô - Suas caronas simples e econômicas',
   },
 
   {
     path: 'cadastro',
     component: Cadastro,
-    title: 'Buzinô - Cadastro'
-  },
-  { 
-    path: 'suporte', 
-    component:SuporteComponent,
-    title: 'Buzinô - Central de Suporte'
-  },
-  { 
-    path: 'pageprocura',
-  component: Pageprocura,
-  canActivate: [authGuard],
-  title: 'Buzinô - Encontrar Carona'
-  },
-  { 
-     path: 'dashboard',
-  component: Dashboard,
-  canActivate: [authGuard],
-  title: 'Buzinô - Meus dados'
-  },
-  { 
-    path: 'minhas-caronas',
-  component: Minhascaronas,
-  canActivate: [authGuard],
-  title: 'Buzinô - Minhas caronas'
+    title: 'Buzinô - Cadastro',
   },
   {
-    path:'chatbuzino',
-    component:Chatbuzino,
-    title: 'Buzinô - Chat'
+    path: 'suporte',
+    component: SuporteComponent,
+    title: 'Buzinô - Central de Suporte',
   },
-  { 
-    path: '**', 
-    redirectTo: '' 
-  }
+  {
+    path: 'pageprocura',
+    component: Pageprocura,
+    canActivate: [authGuard],
+    title: 'Buzinô - Encontrar Carona',
+  },
+  {
+    path: 'dashboard',
+    component: Dashboard,
+    canActivate: [authGuard],
+    title: 'Buzinô - Meus dados',
+  },
+  {
+    path: 'minhas-caronas',
+    component: Minhascaronas,
+    canActivate: [authGuard],
+    title: 'Buzinô - Minhas caronas',
+  },
+  {
+    path: 'chatbuzino',
+    component: Chatbuzino,
+    title: 'Buzinô - Chat',
+  },
+  {
+    path: '**',
+    redirectTo: '',
+  },
 ];

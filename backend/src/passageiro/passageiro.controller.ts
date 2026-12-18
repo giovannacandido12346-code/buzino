@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { PassageiroService } from './passageiro.service';
 import { CreatePassageiroDto } from './dto/create-passageiro.dto';
+import { UpdatePassageiroDto } from './dto/update-passageiro.dto';
 
 @Controller('passageiro')
 export class PassageiroController {
@@ -26,14 +27,21 @@ export class PassageiroController {
   }
 
   @Put(':id')
-  updatePut(@Param('id') id: string, @Body() dadosPassageiro: any) {
+  updatePut(
+    @Param('id') id: string,
+    @Body() dadosPassageiro: UpdatePassageiroDto,
+  ) {
     return this.passageiroService.updatePut(id, dadosPassageiro);
   }
 
   @Patch(':id')
-  updatePatch(@Param('id') id: string, @Body() dadosPassageiro: any) {
+  updatePatch(
+    @Param('id') id: string,
+    @Body() dadosPassageiro: UpdatePassageiroDto,
+  ) {
     return this.passageiroService.updatePatch(id, dadosPassageiro);
   }
+
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.passageiroService.remove(id);
